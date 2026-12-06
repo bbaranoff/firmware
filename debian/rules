@@ -1,0 +1,15 @@
+#!/usr/bin/make -f
+# calypso-firmware: the firmware tree as is, into /opt/GSM/firmware (the path the whole bench uses),
+# commands linked by debian/links. Nothing to build.
+REPO := firmware
+DEST := debian/calypso-firmware/opt/GSM/$(REPO)
+
+%:
+	dh $@
+
+override_dh_auto_clean override_dh_auto_build override_dh_auto_test:
+	@:
+
+override_dh_auto_install:
+	install -d $(DEST)
+	tar --exclude=./debian --exclude=./dist --exclude=./.git --exclude=./.github --exclude=./.gitignore -cf - . | tar -C $(DEST) -xf -

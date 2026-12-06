@@ -1,0 +1,19 @@
+Source: calypso-firmware
+Section: net
+Priority: optional
+Maintainer: bbaranoff <bastienbaranoff@hotmail.fr>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+Homepage: https://github.com/bbaranoff/firmware
+Rules-Requires-Root: no
+
+Package: calypso-firmware
+Architecture: all
+Depends: ${misc:Depends}
+Conflicts: osmo-build-calypso-firmware
+Replaces: osmo-build-calypso-firmware
+Provides: osmo-build-calypso-firmware
+Description: OsmocomBB Calypso firmware of the GSM bench (prebuilt)
+ The OsmocomBB target firmware as the bench runs it (board/compal_e88/layer1.highram.elf
+ and .bin, the other boards and applications), prebuilt, in /opt/GSM/firmware.
+ Loaded by qosmocon into the emulated Calypso.

@@ -1,0 +1,37 @@
+name: deb
+# The package calypso-firmware, rebuilt by this repository on Ubuntu 24.04 (make deb).
+# Every push: the .deb as an artifact. A tag v*: the .deb attached to the release of that tag.
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deb:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build tools
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends dpkg-dev debhelper
+      - name: make deb
+        run: make deb
+      - name: Install it (the package stands alone)
+        run: |
+          sudo apt-get install -y ./dist/calypso-firmware_*.deb
+          dpkg -L calypso-firmware | head -20
+      - uses: actions/upload-artifact@v4
+        with:
+          name: calypso-firmware
+          path: dist/*.deb
+      - name: Attach to the release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes "calypso-firmware"
+          gh release upload "$GITHUB_REF_NAME" dist/*.deb --clobber

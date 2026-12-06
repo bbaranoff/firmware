@@ -1,0 +1,7 @@
+calypso-firmware (0.1+git20261206.fb408a4~noble1) noble; urgency=medium
+
+  * First package: firmware, taken out of osmo-operator on 2026-12-06.
+    Installed into /opt/GSM/firmware, the path the bench expects.
+    packaging/ppa.sh (osmo-operator) rewrites this entry from git at each upload.
+
+ -- bbaranoff <bastienbaranoff@hotmail.fr>  Sun, 06 Dec 2026 09:57:07 +0100

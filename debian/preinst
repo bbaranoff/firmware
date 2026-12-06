@@ -1,0 +1,13 @@
+#!/bin/sh
+# A git clone and a package are not mixed in /opt/GSM/firmware.
+set -e
+case "$1" in
+    install|upgrade)
+        if [ -d /opt/GSM/firmware/.git ]; then
+            echo "calypso-firmware: /opt/GSM/firmware is a git clone; the package does not install over it" >&2
+            echo "  (move the clone away, or keep it and do not install this package)" >&2
+            exit 1
+        fi ;;
+esac
+#DEBHELPER#
+exit 0

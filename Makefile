@@ -175,3 +175,14 @@ INCLUDES=-Iinclude/ -I../../../include -I../../shared/libosmocore/include -I../.
 
 # Uncomment this line if you want to write to flash, including the bootloader.
 #CFLAGS += -DCONFIG_FLASH_WRITE_LOADER
+
+# make deb: the package calypso-firmware into dist/ (Ubuntu 24.04; needs dpkg-dev and debhelper).
+# Built in a copy: nothing is left beside the repository.
+.PHONY: deb
+deb:
+	@command -v dpkg-buildpackage >/dev/null || { echo "sudo apt install dpkg-dev debhelper"; exit 1; }
+	@D="$$(mktemp -d)" && mkdir "$$D/src" \
+	  && tar --exclude=./dist --exclude=./.git -cf - . | tar -C "$$D/src" -xf - \
+	  && (cd "$$D/src" && dpkg-buildpackage -us -uc -b >"$$D/build.log" 2>&1 || { tail -20 "$$D/build.log"; exit 1; }) \
+	  && mkdir -p dist && cp "$$D"/calypso-firmware_*.deb dist/ && rm -r "$$D"
+	@ls -1 dist/calypso-firmware_*.deb
