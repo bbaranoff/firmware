@@ -9,3 +9,9 @@ loaded by `qosmocon -m romload -k layer1.highram.elf layer1.highram.bin` (qosmo)
 
 Installs into `/opt/GSM/firmware`. Sums: `SHA256SUMS` in the same release.
 Osmocom publishes no firmware package (its `osmocom-bb-*` packages are host tools only).
+
+## GPRS
+
+`board/compal_e88/layer1-gprs.highram.bin|.elf`: layer1 with the PDCH (CS-1, blocks passed to `modem` of
+osmocom-bb), loaded by `interface instance N gprs`. Built from osmocom-bb with
+`patches/osmocom-bb-firmware-gprs.patch`; the images `layer1.highram.*` (telephony) do not have it.
